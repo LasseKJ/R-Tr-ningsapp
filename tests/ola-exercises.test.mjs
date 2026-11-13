@@ -23,7 +23,7 @@ test('each supplied OLA has at least 20 distinct, sourced exercises', () => {
 
 test('reading exercises accept their answer and reject every distractor', () => {
  const pool = olaExercises.filter(e => e.kind === 'choice');
- assert.equal(pool.length, 40);
+ assert.equal(pool.length, 12);
  for (const e of pool) {
   assert.ok(e.setup.length > 10, e.id);
   assert.equal(new Set(e.options).size, e.options.length, e.id);
@@ -41,4 +41,17 @@ test('OLA 1 selections and progress survive backup validation', () => {
  const restored = validateProgress(JSON.parse(JSON.stringify(progress)));
  assert.deepEqual(normalizeOlaYears(restored.enabledOlaYears), ['1','2','3']);
  assert.ok(summary(restored, olaExercises).solved.has(ex.id));
+});
+
+
+test('every OLA prioritizes writing R code over multiple choice', () => {
+ for (const year of ['1', '2', '3']) {
+  const pool = olaExercises.filter(e => e.olaYear === year);
+  assert.equal(pool.filter(e => e.kind === 'code').length, 16, `OLA ${year}`);
+  assert.equal(pool.filter(e => e.kind === 'choice').length, 4, `OLA ${year}`);
+  for (const e of pool.filter(e => e.id.includes('-code-'))) {
+   assert.ok(e.starter.includes('#') && !e.starter.includes(e.solution), e.id);
+   assert.ok(!e.options && e.answer === undefined, e.id);
+  }
+ }
 });

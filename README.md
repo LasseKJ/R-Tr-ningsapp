@@ -89,6 +89,8 @@ Pakkeøvelsernes funktioner og argumenter er hentet fra filer uden OLA. JSON og 
 
 ## OLA-træning
 
-OLA 1, 2 og 3 har hver 20 selvstændige træningsopgaver (60 i alt). OLA 1 er tilføjet fra `OLA-1.R`, og OLA 2 og 3 er suppleret med kodelæsning fra de udleverede `OLA-2.R` og `OLA 3.R`. De 40 nye opgaver træner læsning af R-kode, output, datarensning, simulation, regression, prognoser og fortolkning med svarmuligheder, hints og forklaringer. De eksisterende 20 kodeopgaver og deres id'er er bevaret. OLA 4 og 5 er fortsat reserverede pladser.
+OLA 1, 2 og 3 har hver 20 selvstændige træningsopgaver: 16 kodeopgaver og 4 multiple choice-opgaver pr. OLA (60 i alt, heraf 48 med egen R-kode). Materialet bygger på de udleverede `OLA-1.R`, `OLA-2.R` og `OLA 3.R`. Man øver datarensning, simulation, løkker, korrelation, regression, indikatorer og prognoser med små lokale datasæt, hints og forklaringer.
 
-Tilvalg af OLA er adskilt fra pakkevalg og det almindelige opgavebibliotek. Kilde og delopgave vises for hver øvelse; de originale arkiver, RStudio-sessioner og datasæt offentliggøres ikke. `tests/ola-exercises.test.mjs` kontrollerer antal, entydige id'er, kildehenvisninger, alle svarmuligheder og lagring af OLA 1-fremskridt.
+De oprindelige 20 kodeopgaver og deres id'er er bevaret. Opgaver ændret fra multiple choice til kode har nye id'er, så et gammelt korrekt klik ikke tæller som en løst kodeopgave. OLA 4 og 5 er fortsat reserverede pladser.
+
+Tilvalg af OLA er adskilt fra pakkevalg og det almindelige opgavebibliotek. Kilde og delopgave vises for hver øvelse; de originale arkiver, RStudio-sessioner og datasæt offentliggøres ikke. `tests/ola-exercises.test.mjs` kontrollerer antal, overvægt af kodeopgaver, entydige id'er, kildehenvisninger, svarmuligheder og lagring af fremskridt.
