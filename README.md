@@ -86,3 +86,9 @@ Opgavebiblioteket har en tjekliste med samtlige 31 spørgsmål/delspørgsmål fr
 Menuen øverst til højre tilvælger dplyr, jsonlite, stringr, tidyr og ggplot2 uafhængigt. De 68 base-R-øvelser er altid tilgængelige, og der er 15 ekstra pakkeøvelser. Kombinationer kræver alle relevante tilvalg. Valgene gemmes med fremskridtene, også på profilen. Prøveudvælgelse følger de aktive pakker, og pakkevalg låses under en aktiv prøve.
 
 Pakkeøvelsernes funktioner og argumenter er hentet fra filer uden OLA. JSON og API-relaterede opgaver bruger små lokale, syntetiske data uden netværksadgang eller adgangsoplysninger. WebR henter nødvendige pakker ved første kodekørsel. ggplot2-opgaverne træner læsning og forståelse af plotkode. str() er base R; str_c(), str_detect() og str_extract() er stringr.
+
+## OLA-træning
+
+OLA 1, 2 og 3 har hver 20 selvstændige træningsopgaver (60 i alt). OLA 1 er tilføjet fra `OLA-1.R`, og OLA 2 og 3 er suppleret med kodelæsning fra de udleverede `OLA-2.R` og `OLA 3.R`. De 40 nye opgaver træner læsning af R-kode, output, datarensning, simulation, regression, prognoser og fortolkning med svarmuligheder, hints og forklaringer. De eksisterende 20 kodeopgaver og deres id'er er bevaret. OLA 4 og 5 er fortsat reserverede pladser.
+
+Tilvalg af OLA er adskilt fra pakkevalg og det almindelige opgavebibliotek. Kilde og delopgave vises for hver øvelse; de originale arkiver, RStudio-sessioner og datasæt offentliggøres ikke. `tests/ola-exercises.test.mjs` kontrollerer antal, entydige id'er, kildehenvisninger, alle svarmuligheder og lagring af OLA 1-fremskridt.
