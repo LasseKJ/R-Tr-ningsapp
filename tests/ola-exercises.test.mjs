@@ -7,7 +7,7 @@ import {emptyProgress, validateProgress, gradeText, summary} from '../dist/progr
 test('each supplied OLA has at least 20 distinct, sourced exercises', () => {
  const ids = [...coreExercises, ...olaExercises].map(e => e.id);
  assert.equal(new Set(ids).size, ids.length);
- for (const year of ['1', '2', '3']) {
+ for (const year of ['1', '2', '3', '4', '5']) {
   assert.equal(olaYears.find(y => y.id === year).available, true);
   const pool = olaExercises.filter(e => e.olaYear === year);
   assert.ok(pool.length >= 20, `OLA ${year}: ${pool.length}`);
@@ -17,13 +17,13 @@ test('each supplied OLA has at least 20 distinct, sourced exercises', () => {
    assert.equal(e.olaTask, e.olaSubtask.split('.')[0]);
   }
  }
- assert.deepEqual(normalizeOlaYears(['3','1','1','2','4','bad']), ['1','2','3']);
+ assert.deepEqual(normalizeOlaYears(['3','1','1','2','4','5','bad']), ['1','2','3','4','5']);
  assert.deepEqual(normalizeOlaYears(null), []);
 });
 
 test('reading exercises accept their answer and reject every distractor', () => {
  const pool = olaExercises.filter(e => e.kind === 'choice');
- assert.equal(pool.length, 12);
+ assert.equal(pool.length, 20);
  for (const e of pool) {
   assert.ok(e.setup.length > 10, e.id);
   assert.equal(new Set(e.options).size, e.options.length, e.id);
@@ -33,19 +33,19 @@ test('reading exercises accept their answer and reject every distractor', () => 
  }
 });
 
-test('OLA 1 selections and progress survive backup validation', () => {
+test('OLA selections and progress survive backup validation', () => {
  const progress = emptyProgress();
- progress.enabledOlaYears = ['1','2','3'];
+ progress.enabledOlaYears = ['1','2','3','4','5'];
  const ex = olaExercises.find(e => e.olaYear === '1');
  progress.attempts.push({exerciseId: ex.id, topic: ex.topic, correct: true, seconds: 12, at: '2026-11-13T09:00:00Z'});
  const restored = validateProgress(JSON.parse(JSON.stringify(progress)));
- assert.deepEqual(normalizeOlaYears(restored.enabledOlaYears), ['1','2','3']);
+ assert.deepEqual(normalizeOlaYears(restored.enabledOlaYears), ['1','2','3','4','5']);
  assert.ok(summary(restored, olaExercises).solved.has(ex.id));
 });
 
 
 test('every OLA prioritizes writing R code over multiple choice', () => {
- for (const year of ['1', '2', '3']) {
+ for (const year of ['1', '2', '3', '4', '5']) {
   const pool = olaExercises.filter(e => e.olaYear === year);
   assert.equal(pool.filter(e => e.kind === 'code').length, 16, `OLA ${year}`);
   assert.equal(pool.filter(e => e.kind === 'choice').length, 4, `OLA ${year}`);

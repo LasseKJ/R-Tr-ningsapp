@@ -89,8 +89,8 @@ Pakkeøvelsernes funktioner og argumenter er hentet fra filer uden OLA. JSON og 
 
 ## OLA-træning
 
-OLA 1, 2 og 3 har hver 20 selvstændige træningsopgaver: 16 kodeopgaver og 4 multiple choice-opgaver pr. OLA (60 i alt, heraf 48 med egen R-kode). Materialet bygger på de udleverede `OLA-1.R`, `OLA-2.R` og `OLA 3.R`. Man øver datarensning, simulation, løkker, korrelation, regression, indikatorer og prognoser med små lokale datasæt, hints og forklaringer.
+Alle fem OLA-forløb har hver 20 selvstændige træningsopgaver: 16 kodeopgaver og 4 kodelæsningsopgaver pr. OLA (100 i alt, heraf 80 med egen R-kode). Materialet bygger på de udleverede OLA-filer og bruger små, lokale datasæt med hints og forklaringer. OLA 4 træner datarensning, relationer mellem bil- og forhandlertabeller, JSON, OpenSky-flyspor og løkker. OLA 5 træner sensor-tidsserier, passageregistrering, svarfordelinger og forberedelse af ordnede modeller.
 
-De oprindelige 20 kodeopgaver og deres id'er er bevaret. Opgaver ændret fra multiple choice til kode har nye id'er, så et gammelt korrekt klik ikke tæller som en løst kodeopgave. OLA 4 og 5 er fortsat reserverede pladser.
+OLA 5-arkivets Opgave 2 indeholder kun en tom Distance Logger-pladsholder. Derfor er de nye OLA 5-øvelser knyttet til de udfyldte delopgaver 1.1 og 3.1–3.3. Øvelserne kræver ikke netadgang, OpenSky-legitimationsoplysninger eller de originale datasæt. De tidligere OLA-opgave-id'er og brugerhistorik er bevaret.
 
-Tilvalg af OLA er adskilt fra pakkevalg og det almindelige opgavebibliotek. Kilde og delopgave vises for hver øvelse; de originale arkiver, RStudio-sessioner og datasæt offentliggøres ikke. `tests/ola-exercises.test.mjs` kontrollerer antal, overvægt af kodeopgaver, entydige id'er, kildehenvisninger, svarmuligheder og lagring af fremskridt.
+Tilvalg af OLA er adskilt fra pakkevalg og det almindelige opgavebibliotek. Kilde og delopgave vises for hver øvelse; de originale arkiver, RStudio-sessioner, legitimationsoplysninger og datasæt offentliggøres ikke. `tests/ola-exercises.test.mjs` kontrollerer antal, overvægt af kodeopgaver, entydige id'er, kildehenvisninger, svarmuligheder og lagring af fremskridt.
