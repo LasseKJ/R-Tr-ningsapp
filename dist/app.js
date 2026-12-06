@@ -133,6 +133,7 @@ function bind(){
  document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{filter=b.dataset.topic;search='';level='all';kind='all';navigate('tasks');});
  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render();});
  document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{progress.dailyGoal=+b.dataset.goal;save();render();});
+ document.querySelectorAll('[data-train-ola]').forEach(b=>b.onclick=()=>trainOla(b.dataset.trainOla));
  document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>act(b.dataset.action,b.dataset.id));
  if($('#search'))$('#search').oninput=e=>{const pos=e.target.selectionStart;search=e.target.value;render();$('#search').focus();$('#search').setSelectionRange(pos,pos);};
  for(const id of ['level','kind'])if($('#'+id))$('#'+id).onchange=e=>{if(id==='level')level=e.target.value;else kind=e.target.value;render();};
